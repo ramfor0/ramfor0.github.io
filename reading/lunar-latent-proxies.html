@@ -15,6 +15,9 @@
 <h2>Why regularize?</h2>
 <p>A free latent can memorize Y. Limit its capacity, put a prior on plausible states, or require consistency across related observations. In a Gaussian mixture, covariance floors or priors help prevent a component from collapsing onto a single point. That is an example of regularization, not a requirement that this model use Gaussians.</p>
 <p><strong>Test:</strong> compare X-only against X plus the deployable proxy on terrains kept out of fitting, with a capacity-matched control. Evaluate the test-time proxy, not one fitted using the held-out answers.</p>
+<h2>The closest Lunar precedent</h2>
+<p><a href="https://arxiv.org/html/2509.14559#S3.SS2">RadioLunaDiff, §3.2</a>, derives a binary wave-number proxy from the training radio maps using a fixed physical formula. At inference, a first U-Net predicts this proxy from terrain and transmitter inputs. A second U-Net receives the original inputs plus the predicted proxy. Diffusion is a separate third stage used to refine the resulting map.</p>
+<p>The open comparison is not whether a lunar predictor can use a proxy. It is whether <strong>learning what the proxy represents from paired inputs and outputs</strong>, rather than specifying the formula in advance, improves prediction on held-out terrain. Compare against both a direct predictor and the fixed wave-number proxy using matched data and compute. Neither approach gets the true test map.</p>
 <h2>Reading</h2>
 <ul><li><a href="https://pubmed.ncbi.nlm.nih.gov/32471948/">Cranmer, Brehmer and Louppe: The frontier of simulation-based inference</a></li>
 <li><a href="https://proceedings.neurips.cc/paper/2015/hash/8d55a249e6baa5c06772297520da2051-Abstract.html">Sohn, Lee and Yan: Learning structured outputs with a conditional latent model</a></li>
