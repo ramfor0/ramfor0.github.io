@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Learning hidden simulator variables | Reading</title>
+<style>
+:root{color-scheme:light;font:18px/1.65 system-ui;color:#17233c;background:#f8faff}body{margin:0}.wrap{max-width:44rem;padding:3rem 1.25rem;margin:auto}header{border-top:.45rem solid #244ad4}h1{font-size:clamp(2rem,7vw,3.5rem);line-height:1.05;letter-spacing:-.045em}h2{font-size:1.35rem;line-height:1.2;margin-top:2.4rem}a{color:#183aa9}.label{color:#244ad4;font-weight:700;letter-spacing:.09em;text-transform:uppercase}code{font-size:.92em}aside{border-left:4px solid #244ad4;padding:.4rem 1rem;background:#edf2ff}.flow{display:grid;gap:.5rem}.flow li{padding:.35rem 0}
+</style></head>
+<body><main class="wrap"><header><p class="label">Reading / Machine learning</p><h1>Learning hidden simulator variables</h1></header>
+<p><strong>Term:</strong> physics-informed latent-variable inverse modeling. The point is to learn a useful hidden feature from <em>both inputs and observed outputs</em>, not to design another transformation of the inputs by hand.</p>
+<h2>What is observed?</h2>
+<p>In a lunar radio-map task, X is terrain and transmitter information. Y is a map of measured or simulated path loss. A simulator follows structured rules, so a model can look for plausible intermediate explanations rather than letting a free variable encode anything.</p>
+<h2>Train on X and Y. Predict with X and a proxy.</h2>
+<ol class="flow"><li><strong>Infer the training proxy:</strong> use X and Y together to infer a compact latent z that explains Y under a constrained forward model.</li><li><strong>Use that proxy:</strong> predict Y from X and z. At test time z must be supplied by an allowed measurement or estimated without the hidden test label.</li></ol>
+<aside><strong>A deterministic simulator can have an ambiguous inverse.</strong> Different hidden states can produce the same map. Reconstructing a training map does not prove the latent has recovered the true physical state.</aside>
+<h2>Why regularize?</h2>
+<p>A free latent can memorize Y. Limit its capacity, put a prior on plausible states, or require consistency across related observations. In a Gaussian mixture, covariance floors or priors help prevent a component from collapsing onto a single point. That is an example of regularization, not a requirement that this model use Gaussians.</p>
+<p><strong>Test:</strong> compare X-only against X plus the deployable proxy on terrains kept out of fitting, with a capacity-matched control. Evaluate the test-time proxy, not one fitted using the held-out answers.</p>
+<h2>Reading</h2>
+<ul><li><a href="https://pubmed.ncbi.nlm.nih.gov/32471948/">Cranmer, Brehmer and Louppe: The frontier of simulation-based inference</a></li>
+<li><a href="https://proceedings.neurips.cc/paper/2015/hash/8d55a249e6baa5c06772297520da2051-Abstract.html">Sohn, Lee and Yan: Learning structured outputs with a conditional latent model</a></li>
+<li><a href="https://www.kaggle.com/competitions/neurips-open-polymer-prediction-2025/writeups/1st-place-solution">Kaggle Polymer Prediction winner: learned simulation proxies as inputs</a>. This winner had intermediate simulation targets; inferring them from paired maps is a different step.</li></ul>
+</main></body></html>
