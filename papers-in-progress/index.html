@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RamForZero · Papers in Progress</title>
+<style>:root{color-scheme:light;--ink:#182c38;--muted:#526872;--teal:#08776e;--line:#d6dedb}*{box-sizing:border-box}body{margin:0;background:#f8f6ef;color:var(--ink);font:16px/1.5 system-ui,sans-serif}main{max-width:960px;margin:auto;padding:48px 20px}h1{font:700 clamp(2.4rem,6vw,4rem)/1.05 Georgia,serif;margin:12px 0}p{color:var(--muted)}.eyebrow{color:var(--teal);font-size:.8rem;font-weight:750;letter-spacing:.08em;text-transform:uppercase}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin:30px 0}.card{background:white;border:1px solid var(--line);padding:20px;border-radius:12px;color:inherit;text-decoration:none;display:block}.card strong{font-size:1.14rem;color:var(--teal)}.card:hover,.card:focus-visible{border-color:var(--teal);outline:2px solid var(--teal)}.card p{margin-bottom:0}.hero{border-left:4px solid var(--teal);background:#e8f4ef}a{color:var(--teal)}article{max-width:720px}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 5px;border-bottom:1px solid var(--line)}h2{font:700 2rem/1.15 Georgia,serif}</style></head>
+<body><main>
+<a href="../">← Research library</a>
+<h1>Papers in Progress</h1>
+<p>Working ideas, early results and the experiments needed before submission.</p>
+<nav class="grid"><a class="card hero" href="#romanlens"><span class="eyebrow">Workshop candidate · Multilingual NLP</span><p><strong>How much does token handling change what RomanLens detects? ↓</strong></p></a></nav>
+<article id="romanlens">
+<div class="eyebrow">01 / Preliminary results</div>
+<h2>How much does token handling change what RomanLens detects?</h2>
+<p>When a model generates a word in Hindi or Georgian, does a Latin-script spelling surface in its intermediate predictions? We extended <a href="https://aclanthology.org/2025.findings-acl.1354/">RomanLens</a> to looped Transformers and found that the answer can depend on how we feed the model the preceding tokens.</p>
+<h3>What changed on Ouro-1.4B?</h3>
+<p>At each step we supply the correct prefix of the target word. Rebuilding that prefix from tokenizer strings can alter the input. Preserving the original token IDs avoids that conversion.</p>
+<table><caption>Eligible words with a Romanization hit</caption><thead><tr><th>Translation</th><th>Token strings</th><th>Original IDs</th></tr></thead>
+<tbody><tr><th>English → Hindi</th><td>0 / 113</td><td>37 / 113</td></tr>
+<tr><th>English → Georgian</th><td>42 / 108</td><td>2 / 108</td></tr></tbody></table>
+<p>A hit means a candidate Romanized token exceeded 10% probability at least once in the final ten computational layers across all target positions. Translation accuracy is a separate question.</p>
+<h3>Why this could be a workshop paper</h3>
+<p>The language ranking reversed. A measurement audit could establish when this probe reliably detects a spelling specific to the target word. These counts alone cannot establish that the model reasons in Latin script or that looping causes the effect.</p>
+<h3>Before submission</h3>
+<ul><li>Trace changed prefixes and identify the first token where the inputs diverge.</li><li>Compare the correct spelling against unrelated candidates matched for token length and frequency.</li><li>Report paired uncertainty and stratify by translation accuracy and confidence across looped and conventional models.</li></ul>
+<p><a href="https://github.com/AI4Bharat/Romanlens/tree/40f40e004172bd8fa6b733a33e952ea3776a80b4">Original RomanLens implementation ↗</a></p></article></main></body></html>
