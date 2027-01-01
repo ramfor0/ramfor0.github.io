@@ -4210,6 +4210,31 @@
       "archiveEvidence": "uncertain",
       "publisher": null,
       "paperFormat": null
+    },
+    {
+      "id": "up2date-scolia-2027",
+      "title": "UP2DATE @ SCOLIA",
+      "year": 2027,
+      "conference": "ECIR",
+      "venue": "Southampton, UK",
+      "domains": [
+        "NLP",
+        "Clinical",
+        "IR"
+      ],
+      "archiveStatus": "confirmed",
+      "certainty": "confirmed",
+      "deadline": null,
+      "deadlineDate": "2027-01-29",
+      "deadlineLabel": "2027-01-29 (time zone unverified)",
+      "eventDates": "March 21–25 (host window; workshop date unconfirmed)",
+      "sourceUrl": "https://up2date.health-nlp.com/",
+      "archiveSourceUrl": "https://up2date.health-nlp.com/",
+      "notes": "Task system deadline Jan18 (time zone unverified); results Jan19; paper acceptance Feb3 and registration Feb4. Accepted 6-page working notes excluding references in CEUR-WS alongside SCOLIA; one author must register, attend and present. Two independent reviews. Task3 clinical candidate study classification: 20 training / 15 test topics; task participation and eligibility apply.",
+      "verifiedOn": "2027-01-01",
+      "archiveEvidence": "individual",
+      "publisher": "CEUR-WS",
+      "paperFormat": "6 pages excluding references"
     }
   ]
 }
