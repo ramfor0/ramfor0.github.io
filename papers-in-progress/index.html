@@ -5,7 +5,7 @@
 <a href="../">← Research library</a>
 <h1>Papers in Progress</h1>
 <p>Working ideas, early results and the experiments needed before submission.</p>
-<nav class="grid"><a class="card hero" href="#romanlens"><span class="eyebrow">Workshop candidate · Multilingual NLP</span><p><strong>How much does token handling change what RomanLens detects? ↓</strong></p></a></nav>
+<nav class="grid"><a class="card hero" href="#romanlens"><span class="eyebrow">Workshop candidate · Multilingual NLP</span><p><strong>How much does token handling change what RomanLens detects? ↓</strong></p></a><a class="card" href="#prediction-horizon"><span class="eyebrow">Workshop candidate · Language modeling</span><p><strong>Does bilingual training extend the prediction horizon? ↓</strong></p></a></nav>
 <article id="romanlens">
 <div class="eyebrow">01 / Preliminary results</div>
 <h2>How much does token handling change what RomanLens detects?</h2>
@@ -20,4 +20,15 @@
 <p>The language ranking reversed. A measurement audit could establish when this probe reliably detects a spelling specific to the target word. These counts alone cannot establish that the model reasons in Latin script or that looping causes the effect.</p>
 <h3>Before submission</h3>
 <ul><li>Trace changed prefixes and identify the first token where the inputs diverge.</li><li>Compare the correct spelling against unrelated candidates matched for token length and frequency.</li><li>Report paired uncertainty and stratify by translation accuracy and confidence across looped and conventional models.</li></ul>
-<p><a href="https://github.com/AI4Bharat/Romanlens/tree/40f40e004172bd8fa6b733a33e952ea3776a80b4">Original RomanLens implementation ↗</a></p></article></main></body></html>
+<p><a href="https://github.com/AI4Bharat/Romanlens/tree/40f40e004172bd8fa6b733a33e952ea3776a80b4">Original RomanLens implementation ↗</a></p></article><article id="prediction-horizon">
+<div class="eyebrow">02 / Preliminary results</div>
+<h2>Does bilingual training extend the prediction horizon?</h2>
+<p>Does learning English help a model use more distant Serbian context? Inspired by <a href="https://arxiv.org/abs/2602.07488">Cagnetta et al.</a>, we compared Serbian-only and Serbian–English <a href="https://beetlelm.github.io/models.html">Beetle</a> checkpoints with identical tokenizers.</p>
+<h3>The result depends on what we match</h3>
+<p>We scored the same 32-token continuations on 256 Serbian Wikipedia sequences. Each cell shows how much more loss the bilingual model saved by increasing the initial context from 64 to 480 tokens. Positive values favor the bilingual model.</p>
+<table><caption>Extra gain from longer context, in nats per token</caption><thead><tr><th>Bilingual step</th><th>Equal estimated Serbian exposure</th><th>Equal steps</th></tr></thead><tbody><tr><th>32,768</th><td>+0.0902</td><td>−0.0195</td></tr><tr><th>65,536</th><td>+0.0264</td><td>−0.0011</td></tr></tbody></table>
+<p>The balanced bilingual model trained for twice as many steps at matched Serbian exposure. At the later comparison, distant context accounted for 32.9% of its total gain from 8 to 480 tokens, compared with 32.5% for the monolingual model. The evidence for a longer useful horizon is inconclusive.</p>
+<h3>What could make this a workshop paper?</h3>
+<p>Test whether extra training accelerates early context use across language pairs. A separate <a href="https://huggingface.co/UCLNLP/monoweb">MonoWeb</a> comparison found no consistent benefit from retaining mixed-language documents across German, French and Spanish. Both conditions were bilingual.</p>
+<p>Next steps include verifying exact exposure, testing more seeds and measuring context gains at finer intervals on confirmed held-out text. The current study estimates context use, leaving the scaling exponents untested.</p>
+<a href="#">Back to papers ↑</a></article></main></body></html>
